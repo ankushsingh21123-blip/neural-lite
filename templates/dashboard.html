@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Neural Lite</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#222}
+button,select,input{font:inherit;padding:.4rem;margin:.15rem}button{background:#2f7d5b;color:#fff;border:0;border-radius:4px;padding:.45rem .9rem;cursor:pointer}
+pre{background:#f6f6f6;padding:.6rem;border-radius:4px;white-space:pre-wrap}.sub{color:#667}</style></head><body>
+<h1>Neural Lite</h1><p class="sub">A neural network written from scratch in pure Python (backprop, no numpy). Django + SQLite.</p>
+<div>dataset <select id="d"><option>xor</option><option>circle</option><option>blobs</option></select>
+hidden <input id="h" value="8" size="3"> epochs <input id="e" value="80" size="3"> lr <input id="l" value="0.1" size="4">
+<button onclick="train()">Train</button></div>
+<pre id="out">Press Train.</pre>
+<script>
+async function train(){
+ const body={dataset:d.value,hidden:+h.value,epochs:+e.value,lr:+l.value};
+ out.textContent='training...';
+ const r=await fetch('/api/train',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({error:'bad response'}));
+ out.textContent=JSON.stringify(j,null,1);
+}
+</script></body></html>
